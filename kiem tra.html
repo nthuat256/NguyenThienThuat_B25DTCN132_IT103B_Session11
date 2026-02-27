@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let students = [
+            { id: 1, name: "Nguyễn Văn A", score: 8.5, gender: "Nam" },
+            { id: 2, name: "Trần Thị B", score: 4.2, gender: "Nữ" },
+            { id: 3, name: "Lê Văn C", score: 9.0, gender: "Nam" },
+            { id: 4, name: "Phạm Thị D", score: 5.5, gender: "Nữ" },
+            { id: 5, name: "Hoàng Văn E", score: 3.8, gender: "Nam" }
+        ];
+
+        function getStudents(list) {
+            let result = list.filter(student => student.score >= 8);
+            console.log("Sinh viên xuất sắc:", result);
+        }
+
+        getStudents(students);
+
+        function checkStudents(list) {
+            let hasWeak = list.some(student => student.score < 4);
+
+            if (hasWeak) {
+                console.log("Có sinh viên yếu");
+            } else {
+                console.log("Không có sinh viên yếu");
+            }
+        }
+
+        checkStudents(students);
+
+        function createStudentLabels(list) {
+            let studentLabels = list.map(student => {
+                return `Tên: ${student.name} - Điểm: ${student.score}`;
+            });
+
+            console.log("Student Labels:", studentLabels);
+        }
+
+        createStudentLabels(students);
+    </script>
+</body>
+
+</html>
